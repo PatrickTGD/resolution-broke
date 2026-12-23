@@ -7,13 +7,22 @@ LINE = (
     "eating frosting off a spoon like it owed me money."
 )
 LIMIT = 160
+OUTPUT_PATH = "/output/entry.txt"
+
+
+def validate_line(line):
+    # Confession stays one line; the 12:04 timestamp does the damage.
+    if "\n" in line or "\r" in line:
+        raise ValueError("confession must be one line")
+    if not 1 <= len(line) <= LIMIT:
+        raise ValueError(f"confession must be 1-{LIMIT} chars")
+    return line
 
 
 def main():
-    if "\n" in LINE or not 1 <= len(LINE) <= LIMIT:
-        raise ValueError(f"line must be 1-{LIMIT} chars, one line")
-    os.makedirs("/output", exist_ok=True)
-    with open("/output/entry.txt", "w", encoding="utf-8") as f:
+    validate_line(LINE)
+    os.makedirs(os.path.dirname(OUTPUT_PATH), exist_ok=True)
+    with open(OUTPUT_PATH, "w", encoding="utf-8") as f:
         f.write(LINE + "\n")
     print(LINE)
 
